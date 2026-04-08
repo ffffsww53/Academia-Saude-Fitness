@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saúde Fitness | Academia em Natal-RN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --green: #39e07a;
+      --green-dark: #22c95e;
+      --orange: #ff6b1a;
+      --dark: #0d0f0e;
+      --dark2: #141816;
+      --dark3: #1c211e;
+      --dark4: #242b27;
+      --text: #e8ede9;
+      --muted: #7a8c80;
+      --card-bg: #181d1a;
+      --border: #2a342e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      height: 64px;
+      background: rgba(13,15,14,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background .3s;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: .12em;
+      color: var(--green);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--orange); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--green);
+      color: var(--dark);
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .5rem 1.2rem;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+    .nav-cta:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .burger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 80px 5vw 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 50%, rgba(57,224,122,.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 10% 80%, rgba(255,107,26,.05) 0%, transparent 70%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(57,224,122,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57,224,122,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      max-width: 820px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(57,224,122,.1);
+      border: 1px solid rgba(57,224,122,.25);
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      padding: .4rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.8rem, 10vw, 8rem);
+      line-height: .95;
+      letter-spacing: .03em;
+    }
+    .hero-title .accent { color: var(--green); }
+    .hero-title .accent2 { color: var(--orange); }
+
+    .hero-sub {
+      margin-top: 1.4rem;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2.4rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      background: var(--green);
+      color: var(--dark);
+      font-weight: 700;
+      font-size: .95rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: .85rem 2rem;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background .2s, transform .2s, box-shadow .2s;
+      box-shadow: 0 0 24px rgba(57,224,122,.25);
+    }
+    .btn-primary:hover {
+      background: var(--green-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 32px rgba(57,224,122,.4);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      font-size: .95rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: .85rem 2rem;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: border-color .2s, color .2s, transform .2s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--green);
+      color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: clamp(1.5rem, 5vw, 4rem);
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      color: var(--green);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: .78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-top: .3rem;
+    }
+
+    /* ─── SECTION SHARED ─── */
+    section { padding: 5rem 5vw; }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 1rem;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--green);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1;
+      letter-spacing: .04em;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    /* ─── HORÁRIOS ─── */
+    #horarios { background: var(--dark2); }
+
+    .schedule-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .schedule-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+      position: relative;
+    }
+    .schedule-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(0,0,0,.4);
+      border-color: var(--green);
+    }
+
+    .card-accent {
+      height: 3px;
+      background: linear-gradient(90deg, var(--green), var(--orange));
+    }
+
+    .card-body {
+      padding: 1.4rem 1.5rem;
+    }
+
+    .card-icon {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: rgba(57,224,122,.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--green);
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: .08em;
+      margin-bottom: .6rem;
+    }
+
+    .card-sessions {
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+    }
+
+    .session-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .45rem .7rem;
+      background: var(--dark3);
+      border-radius: 2px;
+    }
+    .session-day {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .session-time {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .card-tag {
+      margin-top: .9rem;
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      background: rgba(255,107,26,.08);
+      border: 1px solid rgba(255,107,26,.2);
+      padding: .25rem .65rem;
+      border-radius: 2px;
+    }
+
+    /* ─── PARCEIROS ─── */
+    #parceiros {
+      background: var(--dark);
+      text-align: center;
+    }
+
+    .partners-grid {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .partner-badge {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 1rem 1.8rem;
+      border-radius: 4px;
+      min-width: 200px;
+      justify-content: center;
+      transition: border-color .25s, transform .25s;
+    }
+    .partner-badge:hover {
+      border-color: var(--green);
+      transform: translateY(-3px);
+    }
+
+    .partner-icon {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .partner-icon.total { background: #e8401c; color: #fff; font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: .05em; }
+    .partner-icon.well { background: #0066ff; color: #fff; font-family: 'Bebas Neue', sans-serif; font-size: .9rem; letter-spacing: .04em; }
+
+    .partner-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: .1em;
+    }
+    .partner-sub {
+      font-size: .72rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .partner-check {
+      margin-left: auto;
+      color: var(--green);
+      font-size: .9rem;
+    }
+
+    /* ─── CONTATO & LOCALIZAÇÃO ─── */
+    #contato { background: var(--dark2); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.2rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color .2s, transform .2s;
+    }
+    .info-row:hover {
+      border-color: var(--green);
+      transform: translateX(4px);
+    }
+    .info-row .icon {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(57,224,122,.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green);
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+    .info-row.insta .icon { background: rgba(255,107,26,.1); color: var(--orange); }
+    .info-row.maps .icon { background: rgba(255,107,26,.1); color: var(--orange); }
+    .info-row .info-label {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .info-row .info-value {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: .2rem;
+    }
+
+    .hours-table {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .hours-table-title {
+      background: var(--dark3);
+      padding: 1rem 1.4rem;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: .1em;
+      font-size: 1.1rem;
+      color: var(--green);
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: .8rem 1.4rem;
+      border-top: 1px solid var(--border);
+      font-size: .9rem;
+    }
+    .hours-row .day { color: var(--muted); font-weight: 600; }
+    .hours-row .time { font-weight: 700; }
+    .hours-row.closed .time { color: #e05050; }
+    .hours-row.open .time { color: var(--green); }
+
+    /* MAP */
+    .map-embed {
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      height: 260px;
+      margin-top: 1.5rem;
+    }
+    .map-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: grayscale(.3) contrast(1.05);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      padding: 3rem 5vw 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 700px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .footer-brand { }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: .12em;
+      color: var(--green);
+    }
+    .footer-logo span { color: var(--orange); }
+    .footer-tagline {
+      color: var(--muted);
+      font-size: .88rem;
+      margin-top: .5rem;
+      line-height: 1.6;
+    }
+    .footer-social {
+      display: flex;
+      gap: .8rem;
+      margin-top: 1.2rem;
+    }
+    .social-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      font-size: .9rem;
+      text-decoration: none;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .social-btn:hover { background: var(--green); color: var(--dark); border-color: var(--green); }
+    .social-btn.wa:hover { background: #25d366; border-color: #25d366; }
+
+    .footer-col h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: .12em;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    .footer-col ul li { font-size: .88rem; color: var(--muted); }
+    .footer-col ul li strong { color: var(--text); font-weight: 600; }
+    .footer-col a { color: var(--muted); text-decoration: none; transition: color .2s; }
+    .footer-col a:hover { color: var(--green); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .5rem;
+      padding-top: 1.5rem;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    /* ─── FLOATING WHATSAPP ─── */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 24px;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      background: #25d366;
+      color: #fff;
+      font-weight: 700;
+      font-size: .85rem;
+      padding: .75rem 1.3rem .75rem 1rem;
+      border-radius: 40px;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,.4);
+      transition: transform .2s, box-shadow .2s;
+      animation: pulse-wa 3s infinite;
+    }
+    .whatsapp-float:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 8px 32px rgba(37,211,102,.6);
+    }
+    .whatsapp-float i { font-size: 1.3rem; }
+
+    @keyframes pulse-wa {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,.4); }
+      50% { box-shadow: 0 4px 32px rgba(37,211,102,.65); }
+    }
+
+    /* ─── MOBILE NAV ─── */
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .burger { display: flex; }
+
+      .mobile-menu {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 64px; left: 0; right: 0;
+        background: var(--dark2);
+        border-bottom: 1px solid var(--border);
+        padding: 1.5rem 5vw;
+        gap: 1.2rem;
+        transform: translateY(-110%);
+        transition: transform .35s cubic-bezier(.4,0,.2,1);
+        z-index: 99;
+      }
+      .mobile-menu.open { transform: translateY(0); }
+      .mobile-menu a {
+        color: var(--text);
+        text-decoration: none;
+        font-size: 1.05rem;
+        font-weight: 600;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        padding: .6rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .mobile-menu a:hover { color: var(--green); }
+      .mobile-menu .btn-primary { text-align: center; justify-content: center; }
+    }
+
+    /* ─── FADE-IN ON SCROLL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+    .reveal-delay-5 { transition-delay: .5s; }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAVEGAÇÃO ─── -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">SAÚDE<span>FITNESS</span></a>
+  <ul class="nav-links">
+    <li><a href="#horarios">Aulas</a></li>
+    <li><a href="#parceiros">Parceiros</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="https://wa.me/5584994992928" target="_blank" class="nav-cta">
+    <i class="fab fa-whatsapp"></i> Fale Conosco
+  </a>
+  <button class="burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#horarios" class="mobile-link">Aulas</a>
+  <a href="#parceiros" class="mobile-link">Parceiros</a>
+  <a href="#contato" class="mobile-link">Contato</a>
+  <a href="https://wa.me/5584994992928" target="_blank" class="btn-primary">
+    <i class="fab fa-whatsapp"></i> WhatsApp
+  </a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge reveal">Academia · Natal, RN</div>
+    <h1 class="hero-title reveal reveal-delay-1">
+      SAÚDE<br><span class="accent">FIT</span><span class="accent2">NESS</span>
+    </h1>
+    <p class="hero-sub reveal reveal-delay-2">
+      Seu espaço de bem-estar e performance em Petrópolis, Natal.<br>
+      Musculação, aulas coletivas, cardio e muito mais.
+    </p>
+    <div class="hero-actions reveal reveal-delay-3">
+      <a href="#horarios" class="btn-primary">
+        <i class="fas fa-calendar-alt"></i> Ver Grade de Aulas
+      </a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Rua+Tuiuti+800+Petrópolis+Natal+RN" target="_blank" class="btn-secondary">
+        <i class="fas fa-map-marker-alt"></i> Como Chegar
+      </a>
+    </div>
+    <div class="hero-stats reveal reveal-delay-4">
+      <div>
+        <div class="stat-num">6</div>
+        <div class="stat-label">Modalidades</div>
+      </div>
+      <div>
+        <div class="stat-num">15h</div>
+        <div class="stat-label">Seg – Sex</div>
+      </div>
+      <div>
+        <div class="stat-num">2</div>
+        <div class="stat-label">Convênios</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GRADE DE AULAS ─── -->
+<section id="horarios">
+  <div class="schedule-header">
+    <div>
+      <div class="section-label reveal">Grade de Aulas</div>
+      <h2 class="section-title reveal reveal-delay-1">MODALIDADES<br>& HORÁRIOS</h2>
+      <p class="section-desc reveal reveal-delay-2">Escolha a modalidade ideal para o seu objetivo. Aulas para todos os níveis.</p>
+    </div>
+  </div>
+
+  <div class="schedule-grid">
+
+    <!-- Musculação -->
+    <div class="schedule-card reveal reveal-delay-1">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="card-icon"><i class="fas fa-dumbbell"></i></div>
+        <div class="card-title">Musculação</div>
+        <div class="card-sessions">
+          <div class="session-row">
+            <span class="session-day">Seg – Sex</span>
+            <span class="session-time">05h30 – 21h00</span>
+          </div>
+          <div class="session-row">
+            <span class="session-day">Sábado</span>
+            <span class="session-time">08h00 – 12h00</span>
+          </div>
+        </div>
+        <span class="card-tag">Livre acesso</span>
+      </div>
+    </div>
+
+    <!-- Ritbox -->
+    <div class="schedule-card reveal reveal-delay-2">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="card-icon"><i class="fas fa-fire"></i></div>
+        <div class="card-title">Ritbox</div>
+        <div class="card-sessions">
+          <div class="session-row">
+            <span class="session-day">Terça-feira</span>
+            <span class="session-time">07h30</span>
+          </div>
+          <div class="session-row">
+            <span class="session-day">Sexta-feira</span>
+            <span class="session-time">08h00</span>
+          </div>
+        </div>
+        <span class="card-tag">Coletiva</span>
+      </div>
+    </div>
+
+    <!-- Dança -->
+    <div class="schedule-card reveal reveal-delay-3">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="card-icon"><i class="fas fa-music"></i></div>
+        <div class="card-title">Dança</div>
+        <div class="card-sessions">
+          <div class="session-row">
+            <span class="session-day">Segunda-feira</span>
+            <span class="session-time">19h30</span>
+          </div>
+          <div class="session-row">
+            <span class="session-day">Quarta-feira</span>
+            <span class="session-time">19h30</span>
+          </div>
+        </div>
+        <span class="card-tag">Coletiva</span>
+      </div>
+    </div>
+
+    <!-- Muay Thai -->
+    <div class="schedule-card reveal reveal-delay-4">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="card-icon"><i class="fas fa-fist-raised"></i></div>
+        <div class="card-title">Muay Thai</div>
+        <div class="card-sessions">
+          <div class="session-row">
+            <span class="session-day">Quarta-feira</span>
+            <span class="session-time">18h30</span>
+          </div>
+          <div class="session-row">
+            <span class="session-day">Sexta-feira</span>
+            <span class="session-time">18h30</span>
+          </div>
+        </div>
+        <span class="card-tag">Coletiva</span>
+      </div>
+    </div>
+
+    <!-- Alongamix -->
+    <div class="schedule-card reveal reveal-delay-5">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="card-icon"><i class="fas fa-spa"></i></div>
+        <div class="card-title">Alongamix</div>
+        <div class="card-sessions">
+          <div class="session-row">
+            <span class="session-day">Segunda-feira</span>
+            <span class="session-time">07h00</span>
+          </div>
+          <div class="session-row">
+            <span class="session-day">Quarta-feira</span>
+            <span class="session-time">07h00</span>
+          </div>
+          <div class="session-row">
+            <span class="session-day">Sexta-feira</span>
+            <span class="session-time">07h00</span>
+          </div>
+        </div>
+        <span class="card-tag">Coletiva</span>
+      </div>
+    </div>
+
+    <!-- Funcional -->
+    <div class="schedule-card reveal reveal-delay-1">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="card-icon"><i class="fas fa-running"></i></div>
+        <div class="card-title">Funcional</div>
+        <div class="card-sessions">
+          <div class="session-row">
+            <span class="session-day">Terça-feira</span>
+            <span class="session-time">19h30</span>
+          </div>
+          <div class="session-row">
+            <span class="session-day">Quinta-feira</span>
+            <span class="session-time">08h00</span>
+          </div>
+        </div>
+        <span class="card-tag">Coletiva</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── PARCEIROS ─── -->
+<section id="parceiros">
+  <div class="section-label reveal" style="justify-content:center;">Convênios</div>
+  <h2 class="section-title reveal reveal-delay-1" style="text-align:center;">PLANOS & PARCEIROS</h2>
+  <p class="section-desc reveal reveal-delay-2" style="text-align:center; margin: 0 auto 0;">Aceitamos os principais planos de benefício corporativo do Brasil.</p>
+
+  <div class="partners-grid">
+    <div class="partner-badge reveal reveal-delay-1">
+      <div class="partner-icon total">TP</div>
+      <div>
+        <div class="partner-name">TotalPass</div>
+        <div class="partner-sub">Aceito aqui</div>
+      </div>
+      <div class="partner-check"><i class="fas fa-check-circle"></i></div>
+    </div>
+    <div class="partner-badge reveal reveal-delay-2">
+      <div class="partner-icon well">WH</div>
+      <div>
+        <div class="partner-name">Wellhub</div>
+        <div class="partner-sub">Aceito aqui</div>
+      </div>
+      <div class="partner-check"><i class="fas fa-check-circle"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTATO & LOCALIZAÇÃO ─── -->
+<section id="contato">
+  <div class="section-label reveal">Contato & Localização</div>
+  <h2 class="section-title reveal reveal-delay-1">FALE COM<br>A GENTE</h2>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <a href="tel:+5584994992928" class="info-row reveal reveal-delay-1">
+        <div class="icon"><i class="fas fa-phone-alt"></i></div>
+        <div>
+          <div class="info-label">Telefone / WhatsApp</div>
+          <div class="info-value">(84) 99499-2928</div>
+        </div>
+      </a>
+      <a href="https://wa.me/5584994992928" target="_blank" class="info-row reveal reveal-delay-2">
+        <div class="icon"><i class="fab fa-whatsapp"></i></div>
+        <div>
+          <div class="info-label">Chamar no WhatsApp</div>
+          <div class="info-value">Clique para conversar</div>
+        </div>
+      </a>
+      <a href="https://instagram.com/saudefitness84" target="_blank" class="info-row insta reveal reveal-delay-3">
+        <div class="icon"><i class="fab fa-instagram"></i></div>
+        <div>
+          <div class="info-label">Instagram</div>
+          <div class="info-value">@saudefitness84</div>
+        </div>
+      </a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Rua+Tuiuti+800+Petrópolis+Natal+RN" target="_blank" class="info-row maps reveal reveal-delay-4">
+        <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div>
+          <div class="info-label">Endereço</div>
+          <div class="info-value">Rua Tuiuti, 800 — Petrópolis, Natal-RN</div>
+        </div>
+      </a>
+
+      <div class="hours-table reveal reveal-delay-5">
+        <div class="hours-table-title"><i class="fas fa-clock" style="margin-right:.5rem;"></i>Horários de Funcionamento</div>
+        <div class="hours-row open">
+          <span class="day">Segunda – Sexta</span>
+          <span class="time">05h30 – 21h00</span>
+        </div>
+        <div class="hours-row open">
+          <span class="day">Sábado</span>
+          <span class="time">08h00 – 12h00</span>
+        </div>
+        <div class="hours-row closed">
+          <span class="day">Domingo</span>
+          <span class="time">Fechado</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="reveal reveal-delay-2">
+        <div class="section-label" style="margin-bottom:.6rem;">Google Maps</div>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:.8rem;">Rua Tuiuti, 800 — Petrópolis, Natal-RN · CEP 59014-160</p>
+      </div>
+      <div class="map-embed reveal reveal-delay-3">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3969.6!2d-35.2099!3d-5.7945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sRua+Tuiuti%2C+800+-+Petrópolis%2C+Natal+-+RN%2C+59014-160!5e0!3m2!1spt-BR!2sbr!4v1000000000000"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Rua+Tuiuti+800+Petrópolis+Natal+RN"
+         target="_blank"
+         class="btn-primary reveal reveal-delay-4"
+         style="margin-top:1rem;display:inline-flex;">
+        <i class="fas fa-directions"></i> Abrir no Google Maps
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">SAÚDE<span>FITNESS</span></div>
+      <p class="footer-tagline">Seu espaço de bem-estar e performance em Natal-RN. Venha treinar com a gente!</p>
+      <div class="footer-social">
+        <a href="https://instagram.com/saudefitness84" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5584994992928" target="_blank" class="social-btn wa"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:+5584994992928" class="social-btn"><i class="fas fa-phone-alt"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Horários</h4>
+      <ul>
+        <li><strong>Seg – Sex</strong> · 05h30 – 21h</li>
+        <li><strong>Sábado</strong> · 08h – 12h</li>
+        <li><strong>Domingo</strong> · Fechado</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="tel:+5584994992928">(84) 99499-2928</a></li>
+        <li><a href="https://instagram.com/saudefitness84" target="_blank">@saudefitness84</a></li>
+        <li>Rua Tuiuti, 800</li>
+        <li>Petrópolis — Natal, RN</li>
+        <li>CEP 59014-160</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Saúde Fitness. Todos os direitos reservados.</span>
+    <span>Rua Tuiuti, 800 — Petrópolis, Natal-RN · CEP 59014-160</span>
+  </div>
+</footer>
+
+<!-- ─── BOTÃO FLUTUANTE WHATSAPP ─── -->
+<a href="https://wa.me/5584994992928" target="_blank" class="whatsapp-float">
+  <i class="fab fa-whatsapp"></i>
+  <span>(84) 99499-2928</span>
+</a>
+
+<script>
+  // ── Mobile menu ──
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileLinks = document.querySelectorAll('.mobile-link');
+
+  burger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  mobileLinks.forEach(l => l.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // ── Scroll reveal ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // ── Nav shadow on scroll ──
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 40
+      ? 'rgba(13,15,14,0.98)'
+      : 'rgba(13,15,14,0.92)';
+  });
+
+  // Trigger hero reveals immediately
+  document.querySelectorAll('#hero .reveal').forEach(el => {
+    setTimeout(() => el.classList.add('visible'), 100);
+  });
+</script>
+</body>
+</html>
